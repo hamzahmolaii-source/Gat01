@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>چت‌روم حمزه</title>
+    <style>
+        body { font-family: Tahoma, sans-serif; background: #f4f4f9; display: flex; flex-direction: column; height: 100vh; margin: 0; }
+        #chat-box { flex: 1; overflow-y: scroll; padding: 20px; border-bottom: 1px solid #ccc; }
+        #input-area { display: flex; padding: 10px; background: white; }
+        input { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+        button { padding: 10px 20px; background: #28a745; color: white; border: none; border-radius: 5px; margin-right: 10px; }
+        .msg { background: #e1ffc7; padding: 10px; margin-bottom: 10px; border-radius: 10px; max-width: 80%; }
+    </style>
+</head>
+<body>
+
+<div id="chat-box"></div>
+<div id="input-area">
+    <input type="text" id="msgInput" placeholder="پیام خود را بنویسید...">
+    <button onclick="sendMessage()">ارسال</button>
+</div>
+
+<script>
+    // اینجا اطلاعات Firebase خود را وارد کنید
+    const firebaseConfig = {
+        apiKey: "YOUR_API_KEY",
+        databaseURL: "YOUR_DATABASE_URL"
+    };
+
+    // منطق چت در اینجا قرار می‌گیرد (استفاده از Firebase SDK)
+    function sendMessage() {
+        let msg = document.getElementById('msgInput').value;
+        if(msg) {
+            let chatBox = document.getElementById('chat-box');
+            chatBox.innerHTML += `<div class="msg">${msg}</div>`;
+            document.getElementById('msgInput').value = '';
+        }
+    }
+</script>
+</body>
+</html>
